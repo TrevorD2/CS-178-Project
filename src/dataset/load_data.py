@@ -45,3 +45,6 @@ def load_data(dir: Path, overwrite: bool = False) -> tuple[pd.DataFrame, pd.Data
 
     return (train, valid, test)
 
+#execute inside root directory with `python -m src.dataset.load_data`
+if __name__ == '__main__':
+    load_data(Path('data'))
