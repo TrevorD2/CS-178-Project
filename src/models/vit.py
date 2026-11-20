@@ -32,7 +32,7 @@ class MultiHeadAttention(nn.Module):
 
         sdpa = F.scaled_dot_product_attention(
             query, key, value,
-            dropout_p=self.dropout if self.training else 0.0
+            dropout_p=self.dropout if self.training else 0.0 # since sdpa is function not module, adapt dropout here
         )
 
         sdpa = sdpa.transpose(1, 2).flatten(-2)
@@ -40,11 +40,52 @@ class MultiHeadAttention(nn.Module):
         return self.out(sdpa)
 
 
+class FeedForward(nn.Module):
+    def __init__(self, d_model, d_ff):
+        super().__init__()
+
+        self.w1 = nn.Linear(d_model, d_ff, bias=False)
+        self.w2 = nn.Linear(d_ff, d_model, bias=False)
+        self.w3 = nn.Linear(d_model, d_ff, bias=False)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        hidden = F.silu(self.w1(x)) * self.w3(x)
+        out = self.w2(hidden)
+        return out
+
+class TransformerEncoderLayer(nn.Module):
+    def __init__(self, d_model: int, nheads: int, d_ff: int, dropout: float = 0.0):
+        super().__init__()
+
+        self.mha = MultiHeadAttention(
+            Eq=d_model, 
+            Ek=d_model,
+            Ev=d_model, 
+            E_total=d_model, 
+            nheads=nheads, 
+            dout=d_model, 
+            dropout=dropout
+        )
+
+        self.norm1 = nn.RMSNorm(d_model)
+        self.norm2 = nn.RMSNorm(d_model)
+
+        self.ff = FeedForward(d_model, d_ff)
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = self.norm1(x)
+        x = x + self.dropout(self.mha(h, h, h))
+
+        h = self.norm2(x)
+        out = x + self.dropout(self.ff(h))
+
+        return out
+
+
 if __name__ == '__main__':
-    q = torch.zeros((10, 10, 64))
-    k = torch.zeros((10, 24, 64))
-    v = torch.zeros((10, 24, 32))
+    x = torch.randn((10, 10, 64))
 
-    mha = MultiHeadAttention(64, 64, 32, 64, 8, 128, 0.1)
+    enc = TransformerEncoderLayer(64, 4, 128, 0.1)
 
-    print(x:=mha(q, k, v), x.shape)
+    print(res:=enc(x), res.shape)
