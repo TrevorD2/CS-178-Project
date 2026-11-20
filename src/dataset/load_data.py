@@ -5,12 +5,12 @@ import os
 
 splits = {'train': 'plain_text/train-00000-of-00001.parquet', 'test': 'plain_text/test-00000-of-00001.parquet'}
 
-# % of total data to be split into valid, will be taken from train split
-# => test = 10k, train = 50k - valid_split * 60k
+# % of train data to be split into valid, will be taken from train split
+# => test = 10k, train = 50k * (1 - valid_split)
 VALID_SPLIT = 0.2
 SEED = 42
 
-assert 0 <= VALID_SPLIT < 5/6 # ensure non-zero train set
+assert 0 <= VALID_SPLIT < 1 # ensure non-zero train set
 
 
 def load_data(dir: Path, overwrite: bool = False) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
