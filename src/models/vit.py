@@ -82,10 +82,65 @@ class TransformerEncoderLayer(nn.Module):
 
         return out
 
+class PatchEmbedding(nn.Module):
+    def __init__(self, patch_size: int, d_embed: int, img_dims: tuple[int, int, int], dropout: float = 0.0):
+        super().__init__()
+        assert img_dims[0] % patch_size == 0
+        assert img_dims[1] % patch_size == 0
+
+        self.patch_size = patch_size
+
+        num_patches = (img_dims[0] * img_dims[1]) // (patch_size * patch_size)
+        channels = img_dims[2]
+        
+        self.patch_embed = nn.Linear(patch_size*patch_size*channels, d_embed)
+        self.pos_embed = nn.Parameter(torch.randn(1, num_patches, d_embed) * 0.02)
+
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        B, H, W, C = x.shape
+        p = self.patch_size
+
+        x = x.reshape(B, H // p, p, W // p, p, C)
+        x = x.permute(0, 1, 3, 2, 4, 5) # (B, H/p, W/p, p, p, C)
+        x = x.reshape(B, -1, p * p * C) # (B, N, p*p*C)
+
+        embed = self.patch_embed(x)
+
+        return self.dropout(embed + self.pos_embed)
+
+class ViT(nn.Module):
+    def __init__(self,
+        num_classes: int, d_model: int,  num_layers: int, nheads: int, d_ff: int,
+        patch_size: int, img_dims: tuple[int, int, int], dropout: float = 0.0
+    ):
+        super().__init__()
+        self.embed = PatchEmbedding(patch_size, d_model, img_dims)
+
+        self.layers = nn.ModuleList([
+            TransformerEncoderLayer(d_model, nheads, d_ff, dropout=dropout)
+            for _ in range(num_layers)
+        ])
+
+        self.norm = nn.RMSNorm(d_model)
+
+        self.out = nn.Linear(d_model, num_classes)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = self.embed(x)
+
+        for l in self.layers:
+            x = l(x)
+
+        x = self.norm(x).mean(dim=1)
+        return self.out(x)
 
 if __name__ == '__main__':
-    x = torch.randn((10, 10, 64))
+    x = torch.randn((10, 32, 32, 3))
 
-    enc = TransformerEncoderLayer(64, 4, 128, 0.1)
+    vit = ViT(10, 64, 4, 4, 128, 4, x[0].shape, 0.1)
 
-    print(res:=enc(x), res.shape)
+    res = vit(x)
+
+    print(res, res.shape)
