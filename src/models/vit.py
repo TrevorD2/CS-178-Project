@@ -128,13 +128,14 @@ class ViT(nn.Module):
         self.out = nn.Linear(d_model, num_classes)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """Expects tensor of shape (N, H, W, C)"""
         x = self.embed(x)
 
         for l in self.layers:
             x = l(x)
 
         x = self.norm(x).mean(dim=1)
-        return self.out(x)
+        return F.softmax(self.out(x), dim=-1)
 
 if __name__ == '__main__':
     x = torch.randn((10, 32, 32, 3))
@@ -144,3 +145,4 @@ if __name__ == '__main__':
     res = vit(x)
 
     print(res, res.shape)
+    print(sum(res[0]))
