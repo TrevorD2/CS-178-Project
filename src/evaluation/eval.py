@@ -41,7 +41,7 @@ def evaluate(model, loader: DataLoader, device: str = "cpu") -> dict:
     }
 
 
-# mock test of eval.py; 10 labels, random selection, accuracy should sit ~0.1
+# mock test of eval.py (10 labels, random selection, accuracy should sit ~0.1)
 # run from root directory with `python -m src.evaluation.eval`
 if __name__ == "__main__":
     torch.manual_seed(0)
