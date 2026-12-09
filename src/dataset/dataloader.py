@@ -16,7 +16,7 @@ class CifarDataset(Dataset):
     
     def __getitem__(self, idx: int) -> tuple[torch.Tensor, torch.Tensor]:
         # image --> (3, 32, 32) float32
-        image = torch.from_numpy(self.data[idx]).permute(2, 0, 1).float() / 255.0
+        image = torch.from_numpy(self.data[idx]).float() / 255.0
         label = torch.tensor(self.labels[idx], dtype=torch.long)
         
         return image, label
