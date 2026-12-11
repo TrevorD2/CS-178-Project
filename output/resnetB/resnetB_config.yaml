@@ -1,0 +1,10 @@
+model: ResNet
+epochs: 1
+batch_size: 64
+lr: 1e-3
+params:
+  in_channels: 3
+  out_channels: 64
+  kernel_size: 3
+  num_layers: 4
+  num_classes: 10

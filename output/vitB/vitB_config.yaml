@@ -1,0 +1,16 @@
+model: ViT
+epochs: 1
+batch_size: 64
+lr: 1e-3
+params:
+  num_classes: 10
+  d_model: 64
+  num_layers: 4
+  nheads: 4
+  d_ff: 32
+  patch_size: 4
+  img_dims:
+  - 32
+  - 32
+  - 3
+  dropout: 0.1
