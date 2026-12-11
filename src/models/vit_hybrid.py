@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 
 from .vit import ViT
-from .resnet import ResNet, get_resnet_out_dims
+from .resnet import ResNetBackbone, get_resnet_out_dims
 
 
 class R_ViT(nn.Module):
@@ -11,7 +11,7 @@ class R_ViT(nn.Module):
         out_channels: int, kernel_size: int, img_dims: tuple[int, int, int], num_resnet_layers: int, dropout: float = 0.0
     ):
         super().__init__()
-        self.resnet = ResNet(img_dims[-1], out_channels, kernel_size, num_resnet_layers)
+        self.resnet = ResNetBackbone(img_dims[-1], out_channels, kernel_size, num_resnet_layers)
 
         resnet_out_shape = get_resnet_out_dims(self.resnet, torch.Size([1, *img_dims]))
         self.vit = ViT(
