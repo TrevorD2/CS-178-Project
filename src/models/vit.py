@@ -135,7 +135,7 @@ class ViT(nn.Module):
             x = l(x)
 
         x = self.norm(x).mean(dim=1)
-        return F.softmax(self.out(x), dim=-1)
+        return self.out(x), dim=-1
 
 if __name__ == '__main__':
     x = torch.randn((10, 32, 32, 3))

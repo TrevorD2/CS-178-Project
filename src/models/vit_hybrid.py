@@ -20,7 +20,7 @@ class R_ViT(nn.Module):
             num_layers=num_vit_layers,
             nheads=nheads,
             d_ff=d_ff,
-            patch_size=1,
+            patch_size=2,
             img_dims=resnet_out_shape[1:],
             dropout=dropout
         )
