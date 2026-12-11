@@ -1,0 +1,157 @@
+{
+  "best": "vit",
+  "models": {
+    "resnet": {
+      "params": 75722,
+      "accuracy": 0.4255000054836273,
+      "loss": 1.5544019937515259,
+      "per_class_acc": {
+        "airplane": 0.586,
+        "automobile": 0.608,
+        "bird": 0.173,
+        "cat": 0.526,
+        "deer": 0.164,
+        "dog": 0.106,
+        "frog": 0.252,
+        "horse": 0.533,
+        "ship": 0.753,
+        "truck": 0.554
+      }
+    },
+    "resnetB": {
+      "params": 298890,
+      "accuracy": 0.3312000036239624,
+      "loss": 2.2655069828033447,
+      "per_class_acc": {
+        "airplane": 0.009,
+        "automobile": 0.079,
+        "bird": 0.03,
+        "cat": 0.004,
+        "deer": 0.573,
+        "dog": 0.194,
+        "frog": 0.051,
+        "horse": 0.713,
+        "ship": 0.743,
+        "truck": 0.916
+      }
+    },
+    "vit": {
+      "params": 477706,
+      "accuracy": 0.49939998984336853,
+      "loss": 4.094627380371094,
+      "per_class_acc": {
+        "airplane": 0.544,
+        "automobile": 0.603,
+        "bird": 0.307,
+        "cat": 0.254,
+        "deer": 0.272,
+        "dog": 0.467,
+        "frog": 0.686,
+        "horse": 0.569,
+        "ship": 0.673,
+        "truck": 0.619
+      }
+    },
+    "vitB": {
+      "params": 1872906,
+      "accuracy": 0.3206999897956848,
+      "loss": 6.135484218597412,
+      "per_class_acc": {
+        "airplane": 0.525,
+        "automobile": 0.511,
+        "bird": 0.021,
+        "cat": 0.094,
+        "deer": 0.527,
+        "dog": 0.279,
+        "frog": 0.384,
+        "horse": 0.21,
+        "ship": 0.488,
+        "truck": 0.168
+      }
+    },
+    "vitB_high_epoch": {
+      "params": 1872906,
+      "accuracy": 0.2786000072956085,
+      "loss": 5.445131301879883,
+      "per_class_acc": {
+        "airplane": 0.205,
+        "automobile": 0.096,
+        "bird": 0.136,
+        "cat": 0.197,
+        "deer": 0.298,
+        "dog": 0.184,
+        "frog": 0.635,
+        "horse": 0.139,
+        "ship": 0.546,
+        "truck": 0.35
+      }
+    },
+    "vit_1": {
+      "params": 477706,
+      "accuracy": 0.46070000529289246,
+      "loss": 4.342784881591797,
+      "per_class_acc": {
+        "airplane": 0.55,
+        "automobile": 0.564,
+        "bird": 0.304,
+        "cat": 0.25,
+        "deer": 0.292,
+        "dog": 0.466,
+        "frog": 0.443,
+        "horse": 0.559,
+        "ship": 0.561,
+        "truck": 0.618
+      }
+    }
+  },
+  "error_overlap": {
+    "resnet": {
+      "resnet": 1.0,
+      "resnetB": 0.76,
+      "vit": 0.629,
+      "vitB": 0.755,
+      "vitB_high_epoch": 0.77,
+      "vit_1": 0.667
+    },
+    "resnetB": {
+      "resnet": 0.653,
+      "resnetB": 1.0,
+      "vit": 0.577,
+      "vitB": 0.717,
+      "vitB_high_epoch": 0.777,
+      "vit_1": 0.622
+    },
+    "vit": {
+      "resnet": 0.721,
+      "resnetB": 0.771,
+      "vit": 1.0,
+      "vitB": 0.818,
+      "vitB_high_epoch": 0.841,
+      "vit_1": 0.792
+    },
+    "vitB": {
+      "resnet": 0.639,
+      "resnetB": 0.706,
+      "vit": 0.603,
+      "vitB": 1.0,
+      "vitB_high_epoch": 0.795,
+      "vit_1": 0.65
+    },
+    "vitB_high_epoch": {
+      "resnet": 0.613,
+      "resnetB": 0.72,
+      "vit": 0.584,
+      "vitB": 0.749,
+      "vitB_high_epoch": 1.0,
+      "vit_1": 0.617
+    },
+    "vit_1": {
+      "resnet": 0.711,
+      "resnetB": 0.771,
+      "vit": 0.735,
+      "vitB": 0.819,
+      "vitB_high_epoch": 0.825,
+      "vit_1": 1.0
+    }
+  }
+}

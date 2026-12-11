@@ -1,13 +1,8 @@
 """
-Run from the repo root:
+Some examples:
     python -m src.evaluation.run_final_eval                 # all models, TEST set
     python -m src.evaluation.run_final_eval vit resnet      # only these output/ folders
-    python -m src.evaluation.run_final_eval --split val     # sanity check only (should reproduce *_metrics.txt)
-
-Neural nets are read from output/<folder>/ (*.pth + *_config.yaml).
-Classical models: Liam saves the fitted wrapper with
-    joblib.dump(clf, "output/classical/<name>.joblib")
-and this script picks them up automatically.
+    python -m src.evaluation.run_final_eval --split val     # sanity check
 """
 import argparse
 import json
