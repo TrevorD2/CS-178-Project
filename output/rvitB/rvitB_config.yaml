@@ -1,0 +1,18 @@
+model: R_ViT
+epochs: 20
+batch_size: 64
+lr: 1e-3
+params:
+  num_classes: 10
+  d_model: 128
+  num_vit_layers: 4
+  nheads: 4
+  d_ff: 128
+  out_channels: 32
+  kernel_size: 3
+  img_dims:
+  - 32
+  - 32
+  - 3
+  num_resnet_layers: 4
+  dropout: 0.1

@@ -1,0 +1,32 @@
+Summary:
+======================================================================
+Layer (type:depth-idx)                        Param #
+======================================================================
+R_ViT                                         --
+├─ResNetBackbone: 1-1                         --
+│    └─Conv2d: 2-1                            896
+│    └─ModuleList: 2-2                        --
+│    │    └─BasicBlock: 3-1                   18,624
+│    │    └─BasicBlock: 3-2                   18,624
+│    │    └─BasicBlock: 3-3                   18,624
+│    │    └─BasicBlock: 3-4                   18,624
+├─ViT: 1-2                                    --
+│    └─PatchEmbedding: 2-3                    16,384
+│    │    └─Linear: 3-5                       8,256
+│    │    └─Dropout: 3-6                      --
+│    └─ModuleList: 2-4                        --
+│    │    └─TransformerEncoderLayer: 3-7      29,056
+│    │    └─TransformerEncoderLayer: 3-8      29,056
+│    │    └─TransformerEncoderLayer: 3-9      29,056
+│    │    └─TransformerEncoderLayer: 3-10     29,056
+│    └─RMSNorm: 2-5                           64
+│    └─Linear: 2-6                            650
+======================================================================
+Total params: 216,970
+Trainable params: 216,970
+Non-trainable params: 0
+======================================================================
+Train loss: 0.2851642072200775
+Train acc: 0.8988500237464905
+Val loss: 0.6707425713539124
+Val acc: 0.7912999987602234
