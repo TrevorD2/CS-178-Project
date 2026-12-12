@@ -1,5 +1,6 @@
 import numpy as np
 from sklearn.neighbors import KNeighborsClassifier, NearestCentroid
+from sklearn.linear_model import LogisticRegression
 
 def pixel_features(images):
     """Convert raw NHWC to float features"""
@@ -37,3 +38,10 @@ class KNNClassifier(_ClassicalClassifier):
 class NearestCentroidClassifier(_ClassicalClassifier):
     def __init__(self):
         super().__init__(NearestCentroid())
+    
+    def centroids(self):
+        return self.estimator.centroids_
+
+class LogisticRegressionClassifier(_ClassicalClassifier):
+    def __init__(self):
+        super().__init__(LogisticRegression)
