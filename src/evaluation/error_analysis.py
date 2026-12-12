@@ -35,10 +35,11 @@ def per_class_accuracy(cm: np.ndarray) -> np.ndarray:
     return cm.diagonal() / cm.sum(axis=1)
 
 
-def plot_confusion_matrix(cm: np.ndarray, class_names: list[str]) -> Figure:
+def plot_confusion_matrix(cm: np.ndarray, class_names: list[str], title: str | None = None) -> Figure:
     """
     cm: (num_classes, num_classes) confusion matrix.
     class_names: name of each class, in class-number order.
+    title: optional title for the plot.
     returns: matplotlib figure of matrix as a heatmap with counts in the cells.
     """
     fig, ax = plt.subplots(figsize=(7, 6))
@@ -46,10 +47,12 @@ def plot_confusion_matrix(cm: np.ndarray, class_names: list[str]) -> Figure:
     fig.colorbar(im, ax=ax)
 
     ticks = range(len(class_names))
-    ax.set_xticks(ticks, class_names)
+    ax.set_xticks(ticks, class_names, rotation=45, ha="right", rotation_mode="anchor")
     ax.set_yticks(ticks, class_names)
     ax.set_xlabel("Predicted")
     ax.set_ylabel("True")
+    if title:
+        ax.set_title(title)
 
     for i in ticks:
         for j in ticks:
@@ -79,7 +82,8 @@ def plot_misclassified(
     indices: np.ndarray,
     class_names: list[str],
     n: int = 16,
-    cols: int = 4
+    cols: int = 4,
+    title: str | None = None
 ) -> Figure:
     """
     images: (N, 32, 32, 3) uint8 images, e.g. X_test.
@@ -89,6 +93,7 @@ def plot_misclassified(
     class_names: name of each class, in class-number order.
     n: max number of images to show (the first n of indices).
     cols: numbers of columns in the grid.
+    title: optional title shown above the whole grid.
     returns: matplotlib figure of a grid of images, each titled with its
         true (T) and predicted (P) class.
     """
@@ -106,7 +111,9 @@ def plot_misclassified(
         ax.set_title(f"T: {class_names[labels[idx]]} | P: {class_names[preds[idx]]}", 
             fontsize=8)
     
-    fig.tight_layout()
+    if title:
+        fig.suptitle(title, fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.96))  # leave room for the suptitle
     return fig
 
 

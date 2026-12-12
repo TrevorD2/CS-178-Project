@@ -225,3 +225,6 @@ __marimo__/
 
 # Data
 data/
+
+# Classifier joblibs (for kNN specifically)
+output/**/*.joblib

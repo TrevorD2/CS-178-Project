@@ -1,0 +1,4 @@
+model: KNN
+family: knn
+params:
+  k: 5

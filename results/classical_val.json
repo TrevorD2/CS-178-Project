@@ -1,0 +1,90 @@
+{
+  "rows": [
+    {
+      "name": "centroid",
+      "family": "centroid",
+      "params": {},
+      "train_acc": 0.26895,
+      "val_acc": 0.2691,
+      "seconds": 2.2
+    },
+    {
+      "name": "knn_k1",
+      "family": "knn",
+      "params": {
+        "k": 1
+      },
+      "train_acc": 1.0,
+      "val_acc": 0.3377,
+      "seconds": 31.8
+    },
+    {
+      "name": "knn_k10",
+      "family": "knn",
+      "params": {
+        "k": 20
+      },
+      "train_acc": 0.37435,
+      "val_acc": 0.3265,
+      "seconds": 36.5
+    },
+    {
+      "name": "knn_k20",
+      "family": "knn",
+      "params": {
+        "k": 20
+      },
+      "train_acc": 0.37435,
+      "val_acc": 0.3265,
+      "seconds": 37.6
+    },
+    {
+      "name": "knn_k5",
+      "family": "knn",
+      "params": {
+        "k": 5
+      },
+      "train_acc": 0.5001,
+      "val_acc": 0.3222,
+      "seconds": 38.7
+    },
+    {
+      "name": "logreg_C0.01",
+      "family": "logreg",
+      "params": {
+        "C": 0.01,
+        "max_iter": 1000
+      },
+      "train_acc": 0.45285,
+      "val_acc": 0.4167,
+      "seconds": 23.6
+    },
+    {
+      "name": "logreg_C0.1",
+      "family": "logreg",
+      "params": {
+        "C": 0.1,
+        "max_iter": 1000
+      },
+      "train_acc": 0.482525,
+      "val_acc": 0.4115,
+      "seconds": 43.0
+    },
+    {
+      "name": "logreg_C1",
+      "family": "logreg",
+      "params": {
+        "C": 1.0,
+        "max_iter": 1000
+      },
+      "train_acc": 0.496075,
+      "val_acc": 0.3932,
+      "seconds": 49.9
+    }
+  ],
+  "winners": {
+    "centroid": "centroid",
+    "knn": "knn_k1",
+    "logreg": "logreg_C0.01"
+  }
+}

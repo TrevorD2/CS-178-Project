@@ -20,6 +20,8 @@ import yaml
 import src.models as models
 from src.dataset import get_dataloaders, load_data
 
+from src.models.classical import _ClassicalClassifier
+
 from .error_analysis import (
     confusion_matrix,
     error_overlap,
@@ -38,6 +40,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
 def load_nn(folder: Path):
+    """Build the model from its saved config and load its weights."""
     cfg_path = next(folder.glob("*_config.yaml"))
     pth_path = next(folder.glob("*.pth"))
 
@@ -57,13 +60,13 @@ def collect_candidates(names):
             continue
         model = load_nn(d)
         cands[d.name] = (model, sum(p.numel() for p in model.parameters()))
-
+        
     classical_dir = OUT / "classical"
     if classical_dir.exists():
         for f in sorted(classical_dir.glob("*.joblib")):
             if names and f.stem not in names:
                 continue
-            cands[f.stem] = (joblib.load(f), None)
+            cands[f.stem] = (_ClassicalClassifier(joblib.load(f)), None)
 
     return cands
 
@@ -103,9 +106,9 @@ def main():
             "loss": r["loss"],
             "per_class_acc": dict(zip(CLASSES, pca.round(4).tolist())),
         }
-
+        
         np.save(RES / f"preds_{name}_{args.split}.npy", preds)
-        fig = plot_confusion_matrix(cm, CLASSES)
+        fig = plot_confusion_matrix(cm, CLASSES, title=f"{name}: confusion matrix ({args.split} set)")
         fig.savefig(RES / f"cm_{name}_{args.split}.png", dpi=200)
         plt.close(fig)
         loss_s = "n/a" if r["loss"] is None else f"{r['loss']:.4f}"
@@ -114,7 +117,10 @@ def main():
     # misclassified grid for the best model
     best = max(summary, key=lambda k: summary[k]["accuracy"])
     bad = get_misclassified(all_preds[best], y_true)
-    fig = plot_misclassified(X, all_preds[best], y_true, bad, CLASSES, n=12, cols=4)
+    fig = plot_misclassified(
+        X, all_preds[best], y_true, bad, CLASSES, n=12, cols=4,
+        title=f"{best}: first 12 of {len(bad)} misclassified {args.split} images (T = true, P = predicted)",
+    )
     fig.savefig(RES / f"misclassified_{best}_{args.split}.png", dpi=200)
     plt.close(fig)
 
