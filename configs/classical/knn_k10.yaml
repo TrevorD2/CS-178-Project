@@ -1,4 +1,4 @@
 model: KNN
 family: knn
 params:
-  k: 20
+  k: 10

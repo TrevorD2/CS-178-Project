@@ -6,7 +6,7 @@
       "params": {},
       "train_acc": 0.26895,
       "val_acc": 0.2691,
-      "seconds": 2.2
+      "seconds": 2.5
     },
     {
       "name": "knn_k1",
@@ -16,17 +16,17 @@
       },
       "train_acc": 1.0,
       "val_acc": 0.3377,
-      "seconds": 31.8
+      "seconds": 35.3
     },
     {
       "name": "knn_k10",
       "family": "knn",
       "params": {
-        "k": 20
+        "k": 10
       },
-      "train_acc": 0.37435,
-      "val_acc": 0.3265,
-      "seconds": 36.5
+      "train_acc": 0.427275,
+      "val_acc": 0.3304,
+      "seconds": 42.5
     },
     {
       "name": "knn_k20",
@@ -36,7 +36,7 @@
       },
       "train_acc": 0.37435,
       "val_acc": 0.3265,
-      "seconds": 37.6
+      "seconds": 40.8
     },
     {
       "name": "knn_k5",
@@ -46,7 +46,7 @@
       },
       "train_acc": 0.5001,
       "val_acc": 0.3222,
-      "seconds": 38.7
+      "seconds": 40.6
     },
     {
       "name": "logreg_C0.01",
@@ -57,7 +57,7 @@
       },
       "train_acc": 0.45285,
       "val_acc": 0.4167,
-      "seconds": 23.6
+      "seconds": 23.9
     },
     {
       "name": "logreg_C0.1",
@@ -68,7 +68,7 @@
       },
       "train_acc": 0.482525,
       "val_acc": 0.4115,
-      "seconds": 43.0
+      "seconds": 44.6
     },
     {
       "name": "logreg_C1",
@@ -79,7 +79,7 @@
       },
       "train_acc": 0.496075,
       "val_acc": 0.3932,
-      "seconds": 49.9
+      "seconds": 52.3
     }
   ],
   "winners": {
