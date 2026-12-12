@@ -118,7 +118,7 @@ def main():
     best = max(summary, key=lambda k: summary[k]["accuracy"])
     bad = get_misclassified(all_preds[best], y_true)
     fig = plot_misclassified(
-        X, all_preds[best], y_true, bad, CLASSES, n=12, cols=4,
+        X, all_preds[best], y_true, bad, CLASSES, n=12, cols=6,
         title=f"{best}: first 12 of {len(bad)} misclassified {args.split} images (T = true, P = predicted)",
     )
     fig.savefig(RES / f"misclassified_{best}_{args.split}.png", dpi=200)
